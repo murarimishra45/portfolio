@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-midnight: #050712;
+  --color-navy: #0c1230;
+  --color-cream: #f5f3ec;
+  --color-periwinkle: #6c92ff;
+  --color-cobalt: #3c6ef5;
+}
+
+@layer base {
+  html {
+    background-color: #050712;
+    color: #f4f6fb;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #050712;
+    color: #f4f6fb;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(108, 146, 255, 0.35);
+    color: #ffffff;
+  }
+}
+
+/* Signature glowing blue arch card */
+.arch-card-gradient {
+  background: linear-gradient(180deg, #3c6ef5 0%, #5a94f6 52%, #7fcad6 100%);
+  box-shadow:
+    0 32px 90px -20px rgba(60, 110, 245, 0.55),
+    0 0 120px -24px rgba(127, 202, 214, 0.35);
+}
+
+/* Soft radial atmosphere behind the arch */
+.arch-aura {
+  background: radial-gradient(
+    ellipse 55% 60% at 50% 50%,
+    rgba(60, 110, 245, 0.28) 0%,
+    rgba(30, 56, 138, 0.12) 45%,
+    transparent 75%
+  );
+}
+
+/* Soft horizon arc glow for the closing footer */
+.footer-horizon-glow {
+  background: radial-gradient(
+    ellipse 70% 80% at 50% 105%,
+    rgba(56, 98, 224, 0.32) 0%,
+    rgba(23, 39, 98, 0.18) 42%,
+    transparent 72%
+  );
+}
+
+/* Print-specific ATS-friendly single-page resume stylesheet */
+.print-only-resume {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Inter", Arial, sans-serif !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .web-app-shell {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+    color: #111111 !important;
+    background: #ffffff !important;
+  }
+}

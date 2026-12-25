@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/printresume.tsx","./src/components/projectartwork.tsx","./src/components/projectdrawer.tsx","./src/components/stackbubbles.tsx","./src/components/motion/primitives.tsx","./src/data/resume.ts","./src/lib/utils.ts"],"version":"5.9.3"}
